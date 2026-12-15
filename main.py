@@ -1,1 +1,20 @@
-IiIiV3JpdGUgb25lIGJhdGhyb29tLW1pcnJvciBub3RlIHRvIC9vdXRwdXQvZW50cnkudHh0LiIiIgpmcm9tIHBhdGhsaWIgaW1wb3J0IFBhdGgKCiMgV2FybSBmaXJzdCwgZnVubnkgc2Vjb25kOiBhIG5vdGUgYSByZWFsIHBlcnNvbiB3b3VsZCBsZWF2ZSBmb3Igc29tZW9uZQojIHRoZXkgbG92ZSwgcmVhZGFibGUgYXQgYSBnbGFuY2UgYmVmb3JlIGNvZmZlZS4gVGhlIG1pcnJvciBpcyBjYXN0IGFzIGEKIyBraW5kIGFjY29tcGxpY2UgcmF0aGVyIHRoYW4gYSBqdWRnZSwgd2hpY2gga2VlcHMgdGhlIGpva2UgZ2VudGxlLgpOT1RFID0gKAogICAgIk1vcm5pbmcsIGdvcmdlb3VzLiBUaGUgbWlycm9yIGFuZCBJIHRhbGtlZCDigJQgIgogICAgIndlJ3JlIGJvdGggcm9vdGluZyBmb3IgeW91LCBhbmQgaXQgcHJvbWlzZWQgbm90IHRvIG1lbnRpb24gdGhlIGhhaXIuIgopCgoKZGVmIG1haW4oKSAtPiBOb25lOgogICAgb3V0ID0gUGF0aCgiL291dHB1dCIpCiAgICBvdXQubWtkaXIocGFyZW50cz1UcnVlLCBleGlzdF9vaz1UcnVlKQogICAgKG91dCAvICJlbnRyeS50eHQiKS53cml0ZV90ZXh0KE5PVEUsIGVuY29kaW5nPSJ1dGYtOCIpCgoKaWYgX19uYW1lX18gPT0gIl9fbWFpbl9fIjoKICAgIG1haW4oKQo=
+"""Write one bathroom-mirror note to /output/entry.txt."""
+from pathlib import Path
+
+# Warm first, funny second: a note a real person would leave for someone
+# they love, readable at a glance before coffee. The mirror is cast as a
+# kind accomplice rather than a judge, which keeps the joke gentle.
+NOTE = (
+    "Morning, gorgeous. The mirror and I talked — "
+    "we're both rooting for you, and it promised not to mention the hair."
+)
+
+
+def main() -> None:
+    out = Path("/output")
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "entry.txt").write_text(NOTE, encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
